@@ -1,0 +1,195 @@
+/* 모바일 세로 화면을 기준으로 설계합니다. PC에서는 폭을 제한하며, 가로 화면에서도 타이머를 크게 표시합니다. */
+:root {
+  color-scheme: dark;
+  --bg: #111315;
+  --surface: #1a1d20;
+  --raised: #24282d;
+  --line: #373b41;
+  --text: #f6f7f8;
+  --muted: #b0b7be;
+  --prep: #72afff;
+  --work: #7ae8b0;
+  --rest: #ff918c;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; margin: 0; background: #0b0d0f; color: var(--text); }
+button, input { font: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: .42; }
+button:focus-visible, input:focus-visible, h1:focus-visible { outline: 3px solid #a7c9ff; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+.screen { margin: 0 auto; }
+.settings-screen {
+  width: min(100%, 490px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.app-header { min-height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 4px 0 15px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 17px; letter-spacing: -.04em; font-weight: 900; }
+.brand-logo { width: 42px; height: 42px; flex: 0 0 42px; object-fit: cover; object-position: center 42%; border-radius: 8px; background: #fff; }
+.brand-secondary { color: #b7bdc5; font-weight: 750; }
+.version { font-size: 12px; color: var(--muted); font-weight: 700; }
+.settings-content { padding: 27px 0 0; }
+#settings-title { font-size: 29px; font-weight: 850; letter-spacing: -.05em; }
+.intro { margin-top: 7px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+form { margin-top: 23px; }
+.preset-section { margin-bottom: 19px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.preset-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.preset-heading h2 { font-size: 15px; font-weight: 800; letter-spacing: -.025em; }
+.storage-status { color: var(--muted); font-size: 11px; line-height: 1.4; text-align: right; }
+.preset-select, #preset-name { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 9px; background: #111315; color: var(--text); padding: 0 12px; font-size: 15px; }
+.preset-select:focus, #preset-name:focus { outline: 0; border-color: #90b9f7; }
+.preset-editor { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 7px; margin-top: 8px; }
+.preset-button { min-height: 48px; border: 1px solid var(--line); border-radius: 9px; padding: 0 11px; background: var(--raised); color: var(--text); font-size: 13px; font-weight: 750; white-space: nowrap; }
+.preset-save { border-color: #5c8f72; background: #234534; }
+.preset-delete { border-color: #714342; background: #3c2426; }
+.preset-message { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 76px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--surface);
+}
+.setting-name { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 750; white-space: nowrap; letter-spacing: -.025em; }
+.phase-mark { width: 5px; height: 26px; flex: 0 0 5px; border-radius: 3px; }
+.prep-dot { background: var(--prep); }
+.work-dot { background: var(--work); }
+.rest-dot { background: var(--rest); }
+.round-dot { background: #c6cdd7; }
+.time-fields { display: grid; grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr); align-items: center; gap: 4px; width: 57%; max-width: 215px; }
+.time-colon { color: var(--muted); font-size: 18px; font-weight: 700; text-align: center; }
+.number-field {
+  min-width: 0;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  background: #111315;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding-right: 7px;
+  font-size: 12px;
+}
+.number-field:focus-within { border-color: #90b9f7; }
+input[type=number] { min-width: 0; width: 100%; background: transparent; color: var(--text); text-align: center; border: 0; padding: 9px 2px; font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; border-radius: 7px; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.round-controls { display: grid; grid-template-columns: 44px minmax(35px, 1fr) 44px; align-items: center; max-width: 215px; width: 57%; border: 1px solid var(--line); border-radius: 9px; background: #111315; }
+.round-controls button { min-height: 49px; border: 0; background: transparent; color: #e8eaed; font-size: 26px; border-radius: 9px; }
+.round-controls button:active:not(:disabled) { background: var(--raised); }
+.form-error { color: #ffb1a9; font-size: 13px; line-height: 1.5; margin-top: 10px; }
+.summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 7px; }
+.summary span { color: var(--muted); font-size: 14px; font-weight: 700; }
+.summary strong { font-size: 23px; font-weight: 850; font-variant-numeric: tabular-nums; text-align: right; }
+.summary-note { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.settings-actions { margin-top: auto; padding-top: 28px; }
+.button { min-height: 62px; border: 1px solid transparent; border-radius: 13px; font-size: 19px; font-weight: 850; display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; }
+.button-icon { font-size: 21px; line-height: 1; }
+.start-button { width: 100%; background: #edf1f4; color: #111315; }
+.start-button:active:not(:disabled), .primary-button:active { opacity: .8; }
+
+/* 운동 화면: 작은 패널이 아니라 화면 전체가 준비/운동/휴식 색을 나타냅니다. */
+.timer-screen { width: min(100%, 490px); }
+.timer-panel {
+  --accent: #b2d8ff;
+  --phase-bg: #164477;
+  --phase-deep: #0b2a4d;
+  --edge: #ffffff38;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: linear-gradient(160deg, var(--phase-bg), var(--phase-deep));
+  color: #fff;
+}
+.timer-panel[data-phase="work"] { --accent: #b5f7c8; --phase-bg: #126841; --phase-deep: #073f29; }
+.timer-panel[data-phase="rest"] { --accent: #ffc4bd; --phase-bg: #a12f38; --phase-deep: #5b1820; }
+.timer-panel[data-phase="complete"] { --accent: #d1dae3; --phase-bg: #303b45; --phase-deep: #1a222b; }
+.timer-panel[data-ending="true"] { --accent: #fff0ad; --phase-bg: #816011; --phase-deep: #50390b; }
+.timer-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 46px; }
+.back-button { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; padding: 0 13px 0 9px; background: #0002; border: 1px solid var(--edge); border-radius: 10px; color: #fff; font-size: 14px; font-weight: 700; }
+.back-button span { font-size: 29px; font-weight: 450; line-height: 1; }
+.timer-brand { display: inline-flex; align-items: center; gap: 7px; color: #fff; letter-spacing: -.02em; font-weight: 850; font-size: 13px; }
+.timer-logo { width: 29px; height: 29px; object-fit: cover; object-position: center 42%; border-radius: 6px; background: #fff; }
+.round-area { display: flex; flex-direction: column; align-items: center; margin: 35px auto 0; width: min(100%, 335px); }
+.round-label { color: var(--accent); font-size: 14px; font-weight: 750; letter-spacing: .035em; }
+.round-display { font-size: 36px; font-weight: 850; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.segments { width: 100%; }
+.round-segments { display: flex; gap: 4px; height: 6px; margin-top: 14px; }
+.round-segment { flex: 1; min-width: 0; border-radius: 5px; background: #ffffff22; }
+.round-segment.done { background: #ffffffac; }
+.round-segment.current { background: var(--accent); }
+.timer-center { min-height: 180px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px 0; }
+.phase-label { color: var(--accent); font-size: clamp(28px, 7.5vw, 37px); line-height: 1.1; font-weight: 850; letter-spacing: -.035em; }
+.time-display { display: block; font-size: clamp(68px, 22.5vw, 118px); line-height: 1; letter-spacing: -.065em; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff; }
+.run-status { color: #fff; font-size: 15px; font-weight: 700; min-height: 22px; }
+.timer-panel[data-status="paused"] .run-status { color: var(--accent); }
+.timer-bottom { padding-top: 12px; }
+.progress-track { height: 8px; border-radius: 100px; background: #ffffff26; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: var(--accent); border-radius: inherit; }
+.progress-labels { display: flex; justify-content: space-between; color: #ffffffe0; font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 8px; }
+.timer-actions { margin-top: 25px; display: grid; grid-template-columns: 1fr 1.7fr; gap: 10px; }
+.reset-button { color: #fff; border-color: var(--edge); background: #0002; }
+.primary-button { color: #111315; background: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 350px) {
+  .settings-screen, .timer-panel { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .setting-row { padding: 9px; gap: 6px; }
+  .setting-name { font-size: 14px; gap: 6px; }
+  .number-field { padding-right: 5px; }
+  .round-controls { grid-template-columns: 41px minmax(27px, 1fr) 41px; }
+  .summary strong { font-size: 20px; }
+  .button { font-size: 17px; }
+  .preset-section { padding: 11px; }
+  .preset-editor { grid-template-columns: minmax(0, 1fr) auto; }
+  .preset-save { grid-column: 1; }
+  .preset-delete { grid-column: 2; }
+}
+@media (max-height: 690px) and (orientation: portrait) {
+  .settings-content { padding-top: 20px; }
+  form { margin-top: 17px; }
+  .setting-row { min-height: 65px; padding-top: 7px; padding-bottom: 7px; }
+  .settings-actions { padding-top: 20px; }
+  .round-area { margin-top: 21px; }
+  .timer-center { gap: 10px; min-height: 155px; }
+  .timer-actions { margin-top: 18px; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  /* 스마트폰을 가로로 눕혔을 때 큰 시간과 조작 버튼이 함께 보이도록 합니다. */
+  .timer-screen { width: min(100%, 950px); }
+  .timer-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 20px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .timer-header { grid-column: 1 / -1; min-height: 44px; }
+  .round-area { grid-column: 1; grid-row: 2; margin: 0; justify-content: center; }
+  .timer-center { grid-column: 2; grid-row: 2; min-height: 112px; padding: 5px 0; gap: 6px; }
+  .phase-label { font-size: clamp(21px, 5.8vh, 33px); }
+  .time-display { font-size: clamp(62px, min(30vh, 17vw), 148px); }
+  .round-display { font-size: clamp(26px, 7.5vh, 42px); }
+  .timer-bottom { grid-column: 1 / -1; grid-row: 3; padding-top: 6px; }
+  .timer-actions { margin-top: 10px; }
+  .button { min-height: 48px; font-size: 16px; }
+}
+@media (min-width: 600px) and (min-height: 601px) {
+  /* PC에서도 두 화면을 나란히 놓지 않고 모바일 앱과 같은 흐름을 유지합니다. */
+  .settings-screen, .timer-screen { border-inline: 1px solid #ffffff13; }
+}

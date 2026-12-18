@@ -1,0 +1,7 @@
+# 개발 도구의 임시 파일
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+test-results/
